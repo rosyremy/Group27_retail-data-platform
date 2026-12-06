@@ -1,0 +1,8 @@
+16:31:38  Running with dbt=1.13.0-b1
+16:31:38  Registered adapter: postgres=1.11.0
+16:31:40  Found 12 models, 1 seed, 16 data tests, 7 sources, 596 macros
+16:31:40  
+16:31:40  Concurrency: 1 threads (target='dev')
+16:31:40  
+16:32:13  Building catalog
+16:32:18  Catalog written to C:\Users\DELL\Desktop\Rosemary\data engineering\dbt\Group27_retail-data-platform\dbt_project\target\catalog.json
