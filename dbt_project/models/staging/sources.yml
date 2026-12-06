@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: staging
+    schema: group27_staging
+    quoting:
+      identifier: true
+    tables:
+      - name: addresses
+        identifier: Gp27_addresses
+      - name: categories
+        identifier: Gp27_categories
+      - name: customers
+        identifier: Gp27_customers
+      - name: order_items
+        identifier: Gp27_order_items
+      - name: orders
+        identifier: Gp27_orders
+      - name: payments
+        identifier: Gp27_payments
+      - name: products
+        identifier: Gp27_products
