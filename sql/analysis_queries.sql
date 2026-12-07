@@ -1,4 +1,5 @@
 -- Q1: Monthly revenue vs previous month
+-- Interpretation: Revenue peaked at 9.44 million in October 2026, before declining by 27.8% in November; December's figure is incomplete.
 with monthly as (
     select date_trunc('month', order_date)::date as month,
            sum(net_amount) as revenue
@@ -14,6 +15,7 @@ from monthly
 order by month;
 
 -- Q2: Top 5 products by revenue within each category
+-- Interpretation: Smart Watch, Blender and Electric Shaver are the highest-revenue products in Electronics, Home & Kitchen, and Beauty & Personal Care respectively.
 with product_rev as (
     select p.category_name, p.product_name, sum(f.net_amount) as revenue
     from group27_analytics.fact_order_items f
@@ -28,6 +30,7 @@ ranked as (
 select * from ranked where rnk <= 5 order by category_name, rnk;
 
 -- Q3: Customer lifetime value and tier
+-- Interpretation: Halima Salami has the highest customer lifetime value at 691,425 and is classified in the Gold tier.
 with ltv as (
     select c.customer_key, c.first_name, c.last_name, sum(f.net_amount) as lifetime_value
     from group27_analytics.fact_order_items f
@@ -44,6 +47,7 @@ from tiered
 order by lifetime_value desc;
 
 -- Q4: Payment success rate by method
+-- Interpretation: Pay on Delivery has the highest payment success rate at 79.6%, while Card has the lowest at 75.3%.
 select payment_method,
        count(*) as attempts,
        count(*) filter (where payment_status = 'successful') as successful,
@@ -53,6 +57,7 @@ group by 1
 order by success_rate_pct desc;
 
 -- Q5: New vs returning customers per month
+-- Interpretation: Returning customers peaked at 106 in October 2026, while new customer acquisition was highest in February with 56 customers.
 with cust_months as (
     select distinct customer_key, date_trunc('month', order_date)::date as month
     from group27_analytics.fact_order_items
