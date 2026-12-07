@@ -402,6 +402,36 @@ When an Airbyte synchronisation fails:
 3. Verify that the source and destination database connections are available.
 4. Retry the synchronisation after resolving the issue.
 
+### Failure and Recovery
+
+During pipeline execution, an Airbyte synchronisation failed because dbt staging views depended on destination tables that Airbyte overwrites during synchronisation.
+
+**Where to Identify the Failure**
+
+The failure can be investigated using the following Airbyte Cloud features:
+
+- **Connection Status tab:** Check the red failure banner.
+- **Timeline:** Review the failed job and its logs to identify the error.
+- **Check destination:** Use this option to inspect the destination connection.
+
+**Recovery Procedure**
+
+The issue was resolved by following these steps:
+
+1. Drop the dependent dbt staging views.
+2. Re-run the Airbyte synchronisation.
+3. Execute `dbt run` to recreate the staging views and rebuild the downstream analytical models.
+
+**Key Lesson**
+
+When an Airbyte full-refresh synchronisation overwrites destination tables, dependent dbt views may need to be dropped and recreated.
+
+The correct execution order is:
+
+**Airbyte synchronisation → dbt run → dbt test**
+
+This ensures that the staging views and analytical models are rebuilt using the latest ingested data.
+
 ### dbt Execution Failures
 
 When a dbt command fails:
