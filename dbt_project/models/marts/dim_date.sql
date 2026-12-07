@@ -2,7 +2,7 @@ with spine as (
     {{ dbt_utils.date_spine(
         datepart="day",
         start_date="cast('2026-01-28 08:02:32' as date)",
-        end_date="cast('2026-12-13 04:26:23' as date)"
+        end_date="cast('2026-12-16 04:26:23' as date)"
     ) }}
 )
 
