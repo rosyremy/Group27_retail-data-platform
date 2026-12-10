@@ -6,6 +6,13 @@ The Online Retail flow is a data engineering project designed to build an end-to
 
 The project demonstrates how modern data engineering tools can work together to build a structured, reliable, and maintainable data platform.
 
+## Team (Group 27)
+
+| Name | Role / contribution |
+|---|---|
+| Rosemary Chinyere | e.g. Airbyte setup, dbt marts, README, SQL analysis |
+| Adeboye Pharez Akinde | e.g. data exploration, cloning |
+
 ## Technology Stack
 
 | Technology | Purpose |
